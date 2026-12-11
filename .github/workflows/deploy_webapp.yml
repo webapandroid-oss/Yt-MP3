@@ -1,0 +1,55 @@
+name: Deploy Web App
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Deployment URL"
+        required: true
+        default: "https://ytmp3.abdullahyouth.com"
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ inputs.target_url || 'https://ytmp3.abdullahyouth.com' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static web package
+        env:
+          DEPLOY_URL: ${{ inputs.target_url || 'https://ytmp3.abdullahyouth.com' }}
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          DOMAIN=$(echo "$DEPLOY_URL" | sed -E 's|^https?://||; s|/.*$||')
+          echo "$DOMAIN" > _site/CNAME
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

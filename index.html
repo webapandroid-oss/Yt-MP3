@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT to MP3 Converter - Fast YouTube to MP3 Audio</title>
+    <meta name="description" content="Convert YouTube videos to high quality MP3 audio with instant download, title-based filenames, and direct audio stream extraction." />
+    <meta property="og:title" content="YT to MP3 Converter - Fast YouTube to MP3 Audio" />
+    <meta property="og:description" content="Convert YouTube videos to high quality MP3 audio with instant download, title-based filenames, and direct audio stream extraction." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ytmp3.abdullahyouth.com/" />
+    <link rel="canonical" href="https://ytmp3.abdullahyouth.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #090b10;
+        color: #f1f5f9;
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-red-600 selection:text-white">
+    <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center shadow-md shadow-red-600/20">
+            <svg class="w-4 h-4 text-white fill-white" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-base tracking-tight text-white">yt-mp3-converters</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col gap-6">
+      <div class="text-center space-y-2">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          YouTube to <span class="text-red-500">MP3</span> Converter
+        </h1>
+        <p class="text-slate-400 text-sm">
+          Paste a YouTube video link, convert the audio stream, and download your MP3.
+        </p>
+      </div>
+
+      <!-- Converter Input Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row items-stretch gap-2.5">
+          <!-- Edit box + Icon-only Paste button (NO label) -->
+          <div class="flex-1 flex items-center bg-slate-950 border border-slate-700 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/20 rounded-xl px-3 py-1 transition-all">
+            <input
+              id="ytUrlInput"
+              type="text"
+              placeholder="Paste YouTube link here (https://www.youtube.com/watch?v=...)"
+              class="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none py-2.5"
+              autocomplete="off"
+            />
+
+            <button
+              id="clearBtn"
+              type="button"
+              class="hidden p-1.5 text-slate-400 hover:text-white transition-colors shrink-0"
+              aria-label="Clear"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <!-- Paste Icon Button: strictly icon only, NO text label -->
+            <button
+              id="pasteIconBtn"
+              type="button"
+              class="p-2.5 ml-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 active:scale-95 transition-all shrink-0 border border-slate-800"
+              aria-label="Paste"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                <path d="M9 12v6l3-3 3 3v-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Convert Button -->
+          <button
+            id="convertBtn"
+            type="button"
+            class="sm:w-auto w-full px-7 py-3 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 active:bg-red-700 text-white shadow-lg shadow-red-600/25 transition-all cursor-pointer shrink-0"
+          >
+            <span>Convert</span>
+          </button>
+        </div>
+
+        <!-- Bitrate Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+          <span class="text-xs text-slate-400">Bitrate</span>
+          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+            <button type="button" class="bitrate-btn px-2.5 py-1 rounded text-xs font-semibold bg-red-600 text-white" data-kbps="320">320 kbps</button>
+            <button type="button" class="bitrate-btn px-2.5 py-1 rounded text-xs font-medium text-slate-400 hover:text-white" data-kbps="256">256 kbps</button>
+            <button type="button" class="bitrate-btn px-2.5 py-1 rounded text-xs font-medium text-slate-400 hover:text-white" data-kbps="192">192 kbps</button>
+            <button type="button" class="bitrate-btn px-2.5 py-1 rounded text-xs font-medium text-slate-400 hover:text-white" data-kbps="128">128 kbps</button>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorBanner" class="hidden flex items-center gap-2 text-rose-400 text-xs bg-rose-950/40 border border-rose-900/60 p-3 rounded-xl">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="errorMessage"></span>
+        </div>
+      </div>
+
+      <!-- Compact Progress Bar -->
+      <div id="progressContainer" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span id="progressStatusText" class="text-slate-300 font-medium">Fetching audio stream from YouTube...</span>
+          <span id="progressPercentText" class="text-red-400 font-mono font-semibold">0%</span>
+        </div>
+        <div class="h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+          <div id="progressBarFill" class="h-full bg-red-600 rounded-full transition-all duration-300 w-0"></div>
+        </div>
+      </div>
+
+      <!-- Clean Result Card: Title + Direct Download MP3 Button immediately visible -->
+      <div id="resultContainer" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <img id="resultThumb" src="" alt="" class="w-full sm:w-36 aspect-video rounded-xl object-cover bg-slate-950 shrink-0 border border-slate-800" />
+
+          <div class="flex-1 min-w-0 text-center sm:text-left space-y-1">
+            <h2 id="resultTitle" class="text-base sm:text-lg font-bold text-white line-clamp-2 leading-snug"></h2>
+            <p id="resultMeta" class="text-xs text-slate-400 font-mono"></p>
+          </div>
+
+          <a
+            id="directDownloadMp3Btn"
+            href="#"
+            download=""
+            class="w-full sm:w-auto px-6 py-3.5 bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download MP3</span>
+          </a>
+        </div>
+
+        <!-- Compact Audio Preview Bar -->
+        <div class="flex items-center gap-3 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5">
+          <audio id="audioElement" preload="metadata"></audio>
+          <button
+            id="playPauseBtn"
+            type="button"
+            class="w-8 h-8 rounded-full bg-slate-800 hover:bg-red-600 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+            aria-label="Play or pause preview"
+          >
+            <svg id="playIcon" class="w-4 h-4 ml-0.5 fill-white" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="pauseIcon" class="w-4 h-4 hidden fill-white" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+
+          <input
+            id="audioScrubber"
+            type="range"
+            min="0"
+            max="100"
+            step="0.1"
+            value="0"
+            class="flex-1 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-red-600"
+          />
+
+          <span id="audioTimeDisplay" class="font-mono text-xs text-slate-400 shrink-0">0:00 / 0:00</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        let selectedBitrate = 320;
+        let isConverting = false;
+        let progressTimer = null;
+
+        const ytUrlInput = document.getElementById('ytUrlInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const pasteIconBtn = document.getElementById('pasteIconBtn');
+        const convertBtn = document.getElementById('convertBtn');
+        const errorBanner = document.getElementById('errorBanner');
+        const errorMessage = document.getElementById('errorMessage');
+
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBarFill = document.getElementById('progressBarFill');
+        const progressPercentText = document.getElementById('progressPercentText');
+        const progressStatusText = document.getElementById('progressStatusText');
+
+        const resultContainer = document.getElementById('resultContainer');
+        const resultThumb = document.getElementById('resultThumb');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultMeta = document.getElementById('resultMeta');
+        const directDownloadMp3Btn = document.getElementById('directDownloadMp3Btn');
+
+        const audioElement = document.getElementById('audioElement');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const audioScrubber = document.getElementById('audioScrubber');
+        const audioTimeDisplay = document.getElementById('audioTimeDisplay');
+
+        const bitrateButtons = document.querySelectorAll('.bitrate-btn');
+
+        function extractYouTubeId(url) {
+          if (!url) return null;
+          const trimmed = url.trim();
+          if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+          const patterns = [
+            /(?:https?:\/\/)?(?:www\.|m\.|music\.)?youtube\.com\/watch\?(?:.*&)?v=([a-zA-Z0-9_-]{11})/,
+            /(?:https?:\/\/)?youtu\.be\/([a-zA-Z0-9_-]{11})/,
+            /(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+            /(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+            /(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\/live\/([a-zA-Z0-9_-]{11})/,
+          ];
+          for (const pattern of patterns) {
+            const match = trimmed.match(pattern);
+            if (match && match[1]) return match[1];
+          }
+          return null;
+        }
+
+        function formatSeconds(sec) {
+          if (!sec || isNaN(sec)) return '0:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function showError(msg) {
+          errorMessage.textContent = msg;
+          errorBanner.classList.remove('hidden');
+        }
+
+        function hideError() {
+          errorBanner.classList.add('hidden');
+        }
+
+        function setProgress(pct, label) {
+          progressBarFill.style.width = pct + '%';
+          progressPercentText.textContent = pct + '%';
+          if (label) progressStatusText.textContent = label;
+        }
+
+        function resetPlayer() {
+          audioElement.pause();
+          audioElement.removeAttribute('src');
+          audioElement.load();
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          audioScrubber.value = 0;
+          audioTimeDisplay.textContent = '0:00 / 0:00';
+        }
+
+        ytUrlInput.addEventListener('input', () => {
+          clearBtn.classList.toggle('hidden', ytUrlInput.value.trim().length === 0);
+          hideError();
+        });
+
+        ytUrlInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleConvert();
+          }
+        });
+
+        clearBtn.addEventListener('click', () => {
+          ytUrlInput.value = '';
+          clearBtn.classList.add('hidden');
+          hideError();
+          ytUrlInput.focus();
+        });
+
+        pasteIconBtn.addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.readText) {
+              const text = await navigator.clipboard.readText();
+              if (text) {
+                ytUrlInput.value = text.trim();
+                clearBtn.classList.remove('hidden');
+                hideError();
+                pasteIconBtn.classList.add('text-emerald-400');
+                setTimeout(() => pasteIconBtn.classList.remove('text-emerald-400'), 900);
+                return;
+              }
+            }
+          } catch {}
+          ytUrlInput.focus();
+        });
+
+        bitrateButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            bitrateButtons.forEach((b) => {
+              b.classList.remove('bg-red-600', 'text-white', 'font-semibold');
+              b.classList.add('text-slate-400', 'font-medium');
+            });
+            btn.classList.add('bg-red-600', 'text-white', 'font-semibold');
+            btn.classList.remove('text-slate-400', 'font-medium');
+            selectedBitrate = parseInt(btn.getAttribute('data-kbps'), 10) || 320;
+          });
+        });
+
+        async function handleConvert() {
+          if (isConverting) return;
+
+          const url = ytUrlInput.value.trim();
+          const videoId = extractYouTubeId(url);
+          if (!videoId) {
+            showError('Please enter a valid YouTube video URL.');
+            ytUrlInput.focus();
+            return;
+          }
+
+          hideError();
+          resetPlayer();
+          resultContainer.classList.add('hidden');
+          progressContainer.classList.remove('hidden');
+
+          isConverting = true;
+          convertBtn.disabled = true;
+          convertBtn.classList.add('opacity-70', 'cursor-not-allowed');
+          convertBtn.textContent = 'Converting...';
+
+          let pct = 12;
+          setProgress(pct, 'Fetching YouTube audio stream...');
+          clearInterval(progressTimer);
+          progressTimer = setInterval(() => {
+            if (pct < 88) {
+              pct += pct < 45 ? 6 : 2;
+              const label =
+                pct < 45
+                  ? 'Fetching YouTube audio stream...'
+                  : 'Converting audio stream to ' + selectedBitrate + ' kbps MP3...';
+              setProgress(pct, label);
+            }
+          }, 450);
+
+          const FALLBACK_API_BASE = 'https://ais-pre-jtatghmnbixu7cjudnshby-773678023083.asia-northeast1.run.app';
+
+          function getApiBases() {
+            const bases = [];
+            try {
+              const params = new URLSearchParams(window.location.search);
+              const customParam = params.get('api');
+              if (customParam) bases.push(customParam.replace(/\/+$/, ''));
+              const saved = localStorage.getItem('yt_mp3_api_base');
+              if (saved) bases.push(saved.replace(/\/+$/, ''));
+            } catch {}
+
+            const host = window.location.hostname;
+            const isLocalOrCloudRun =
+              host === 'localhost' || host === '127.0.0.1' || host.endsWith('.run.app');
+            if (isLocalOrCloudRun) {
+              bases.unshift('');
+            } else {
+              bases.push('');
+              if (window.location.origin !== FALLBACK_API_BASE) {
+                bases.push(FALLBACK_API_BASE);
+              }
+            }
+            return [...new Set(bases)];
+          }
+
+          async function safeConvertRequest(url, bitrate) {
+            const candidates = getApiBases();
+            let lastError = 'Unable to reach conversion server.';
+
+            for (const base of candidates) {
+              try {
+                const response = await fetch(base + '/api/convert', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ url, bitrate }),
+                });
+
+                const rawText = await response.text();
+                let data = null;
+                try {
+                  data = rawText ? JSON.parse(rawText) : null;
+                } catch {
+                  data = null;
+                }
+
+                if (data && response.ok) {
+                  return { data, apiBase: base };
+                }
+
+                if (data && data.error) {
+                  // Server responded with a valid JSON error (e.g. invalid URL or YouTube bot check)
+                  throw new Error(data.error);
+                }
+
+                // Non-JSON or 404 from static host: try next candidate base if available
+                if (response.status === 404 || !data) {
+                  lastError =
+                    'Conversion API endpoint not found (HTTP ' +
+                    response.status +
+                    '). Please make sure the backend server is running.';
+                  continue;
+                }
+
+                lastError = 'Server returned HTTP ' + response.status + '.';
+              } catch (err) {
+                if (err && err.name !== 'TypeError') {
+                  throw err;
+                }
+                lastError = 'Could not connect to conversion API server.';
+              }
+            }
+
+            throw new Error(lastError);
+          }
+
+          try {
+            const { data, apiBase } = await safeConvertRequest(url, selectedBitrate);
+            clearInterval(progressTimer);
+
+            setProgress(100, 'Ready to download');
+            await new Promise((r) => setTimeout(r, 150));
+
+            resultThumb.src = data.thumbnailUrl;
+            resultTitle.textContent = data.title;
+            resultMeta.textContent = data.author + ' • ' + data.bitrate + ' kbps • ' + data.fileSizeFormatted;
+
+            const downloadHref = apiBase + '/api/download?token=' + encodeURIComponent(data.token);
+            const previewHref = downloadHref + '&preview=1';
+
+            directDownloadMp3Btn.href = downloadHref;
+            directDownloadMp3Btn.setAttribute('download', data.fileName);
+
+            audioElement.src = previewHref;
+            audioTimeDisplay.textContent = '0:00 / ' + formatSeconds(data.duration);
+
+            progressContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+          } catch (err) {
+            clearInterval(progressTimer);
+            progressContainer.classList.add('hidden');
+            showError(err.message || 'Conversion failed. Please try again.');
+          } finally {
+            isConverting = false;
+            convertBtn.disabled = false;
+            convertBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+            convertBtn.textContent = 'Convert';
+          }
+        }
+
+        convertBtn.addEventListener('click', handleConvert);
+
+        playPauseBtn.addEventListener('click', () => {
+          if (!audioElement.src) return;
+          if (audioElement.paused) {
+            audioElement.play().catch(() => {});
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+          } else {
+            audioElement.pause();
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+          }
+        });
+
+        audioElement.addEventListener('timeupdate', () => {
+          if (!audioElement.duration || isNaN(audioElement.duration)) return;
+          audioScrubber.value = (audioElement.currentTime / audioElement.duration) * 100;
+          audioTimeDisplay.textContent =
+            formatSeconds(audioElement.currentTime) + ' / ' + formatSeconds(audioElement.duration);
+        });
+
+        audioElement.addEventListener('ended', () => {
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+        });
+
+        audioScrubber.addEventListener('input', (e) => {
+          if (!audioElement.duration || isNaN(audioElement.duration)) return;
+          audioElement.currentTime = (parseFloat(e.target.value) / 100) * audioElement.duration;
+        });
+      })();
+    </script>
+  </body>
+</html>

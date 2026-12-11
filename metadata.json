@@ -1,0 +1,6 @@
+{
+  "name": "YT to MP3 Converter",
+  "description": "Convert YouTube videos to high quality MP3 audio with instant download, title-based filenames, and direct audio stream extraction.",
+  "requestFramePermissions": ["clipboard-read", "clipboard-write"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
