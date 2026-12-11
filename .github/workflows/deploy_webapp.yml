@@ -10,7 +10,7 @@ on:
       target_url:
         description: "Deployment URL"
         required: true
-        default: "https://ytmp3.abdullahyouth.com"
+        default: "https://webapandroid-oss.github.io/Yt-MP3/"
         type: string
 
 permissions:
@@ -26,22 +26,16 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || github.event.inputs.target_url || 'https://ytmp3.abdullahyouth.com' }}
+      url: ${{ steps.deployment.outputs.page_url || github.event.inputs.target_url || 'https://webapandroid-oss.github.io/Yt-MP3/' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Prepare static web package
-        env:
-          DEPLOY_URL: ${{ github.event.inputs.target_url || 'https://ytmp3.abdullahyouth.com' }}
         run: |
           mkdir -p _site
           cp index.html _site/index.html
-          DOMAIN=$(printf '%s' "$DEPLOY_URL" | sed -E 's|^https?://||; s|/.*$||' | tr -d '[:space:]')
-          if [ -n "$DOMAIN" ]; then
-            printf '%s\n' "$DOMAIN" > _site/CNAME
-          fi
           touch _site/.nojekyll
 
       - name: Detect GitHub Pages mode
@@ -86,5 +80,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy web app to https://ytmp3.abdullahyouth.com"
+          git commit -m "Deploy web app to https://webapandroid-oss.github.io/Yt-MP3/"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages

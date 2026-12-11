@@ -8,8 +8,8 @@
     <meta property="og:title" content="YT to MP3 Converter - Fast YouTube to MP3 Audio" />
     <meta property="og:description" content="Convert YouTube videos to high quality MP3 audio with instant download, title-based filenames, and direct audio stream extraction." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ytmp3.abdullahyouth.com/" />
-    <link rel="canonical" href="https://ytmp3.abdullahyouth.com/" />
+    <meta property="og:url" content="https://webapandroid-oss.github.io/Yt-MP3/" />
+    <link rel="canonical" href="https://webapandroid-oss.github.io/Yt-MP3/" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -382,6 +382,8 @@
               host === 'localhost' || host === '127.0.0.1' || host.endsWith('.run.app');
             if (isLocalOrCloudRun) {
               bases.unshift('');
+            } else if (host.endsWith('.github.io')) {
+              bases.push(FALLBACK_API_BASE);
             } else {
               bases.push('');
               if (window.location.origin !== FALLBACK_API_BASE) {
