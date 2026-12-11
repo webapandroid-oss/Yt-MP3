@@ -23,10 +23,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || github.event.inputs.target_url || 'https://ytmp3.abdullahyouth.com' }}
     runs-on: ubuntu-latest
-    outputs:
-      deploy_mode: ${{ steps.detect.outputs.mode }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -70,6 +71,11 @@ jobs:
         with:
           path: _site
 
+      - name: Deploy via GitHub Actions Pages
+        id: deployment
+        if: steps.detect.outputs.mode == 'actions'
+        uses: actions/deploy-pages@v4
+
       - name: Deploy to gh-pages branch
         if: steps.detect.outputs.mode == 'branch'
         env:
@@ -82,16 +88,3 @@ jobs:
           git add -A
           git commit -m "Deploy web app to https://ytmp3.abdullahyouth.com"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
-          echo "Deployed _site to gh-pages branch. Ensure Settings > Pages uses GitHub Actions or gh-pages branch."
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    if: needs.build.outputs.deploy_mode == 'actions'
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
